@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaime Burgos-García</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal academic homepage, written in his own voice
+   IDEA a plate from a celestial-mechanics paper: co-orbital motion in the Sun–Jupiter rotating frame
+   PICTURE a wide horseshoe orbit (Janus–Epimetheus type) and a tadpole orbit around L4 carrying Hektor and Skamandrios
+   COLOUR deep sea #0a2540 hero, sky #8fd3ff orbits, signal pink #ff5c8a for moving bodies, white pages below
+   TYPE Hanken Grotesk 300 very large for the name + Hanken Grotesk text
+   LAYOUT orbit plate fills the hero beside the name; phone: name, plate, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1724);--ink:light-dark(#0b1c30,#e4edf6);--mute:light-dark(#4a5b70,#9fb1c4);--line:light-dark(#dbe3ec,#22344a);--soft:light-dark(#f1f6fb,#122236);--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--link:light-dark(#0a5cb8,#8fd3ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html[data-lang=es] .en{display:none}
+html[data-lang=en] .es{display:none}
+a{color:var(--link);text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:#fff;border-bottom:1px solid #1d3d60}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .who{font-weight:700;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:2px 13px;flex-wrap:wrap;font-size:14px}
+nav .links a{color:#cfe6f7;text-decoration:none;padding:6px 0}
+nav .links a:hover{color:#fff}
+.lang{display:flex;border:1px solid #3f6b93;border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:14px;font-weight:500;background:none;color:#cfe6f7;border:0;padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sky);color:var(--sea)}
+.lang button:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+.hero{position:relative;background:var(--sea);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;min-height:min(80svh,660px)}
+.hero h1{font-weight:300;font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.hero p{margin:0 0 10px;max-width:34em;color:#d6e6f3;font-size:17px}
+.hero .role{font-size:19px;color:#fff;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips>a,.chips>span{border:1px solid #3f6b93;border-radius:999px;padding:7px 14px;font-size:14px;color:#e6f3fc;text-decoration:none;white-space:nowrap}
+.chips>a:hover{border-color:var(--sky)}
+.chips .hot{background:var(--pink);border-color:var(--pink);color:#fff}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;right:0;bottom:0;font-size:13px;color:#9cc3e0;text-align:right;max-width:26em}
+h2{font-weight:300;font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 24px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.3}
+.intro{margin:-8px 0 24px;color:var(--mute);max-width:46em}
+.about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,300px);gap:clamp(24px,4vw,56px);align-items:start}
+.portrait{margin:0;aspect-ratio:4/5;border-radius:6px;background:var(--sea);position:relative;overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lead{font-size:18px;margin-top:0}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;font-size:15px}
+.facts b{font-variant-numeric:tabular-nums;color:var(--link);font-weight:700}
+.alt{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
+.card svg{width:64px;height:64px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+a.card{text-decoration:none;color:inherit;border:2px solid var(--pink);background:color-mix(in srgb,var(--pink) 7%,var(--bg))}
+a.card:hover{background:color-mix(in srgb,var(--pink) 13%,var(--bg))}
+a.card .more{display:inline-block;margin-top:10px;color:light-dark(#b0123f,#ff9ab6);font-weight:700;font-size:15px}
+.pubs{list-style:none;padding:0;margin:0 0 28px}
+.pubs li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pubs .y{font-variant-numeric:tabular-nums;color:var(--link);font-weight:700}
+.pubs .t{font-weight:500}
+.pubs .a,.pubs .v{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--pink) 16%,transparent);color:light-dark(#b0123f,#ff9ab6);margin-left:6px;white-space:nowrap;font-weight:500}
+.sub{font-size:17px;font-weight:700;margin:8px 0 4px}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.repo{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.repo .art{height:150px;background:var(--sea)}
+.repo .art svg{width:100%;height:100%;display:block}
+.repo .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.repo .body p{margin:0;font-size:15.5px;color:var(--mute)}
+.repo .go{margin-top:auto;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:14px;font-size:15.5px}
+.list li>span:first-child{color:var(--link);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list em{color:var(--mute);font-style:normal}
+.admin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.adm{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--sea);border-radius:8px;padding:22px}
+.adm .yr{font-size:30px;font-weight:300;letter-spacing:-.02em;color:var(--link);line-height:1.1;margin-bottom:10px;white-space:nowrap}
+.adm p{margin:0;color:var(--mute);font-size:15.5px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:500;color:var(--link);min-height:44px;display:flex;align-items:center}
+.mlband .lead{max-width:46em}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:30px 0 34px;position:relative}
+.step{background:var(--sea);color:#e6f3fc;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:4px;position:relative}
+.step svg{width:100%;height:130px;display:block;margin-bottom:8px}
+.step b{font-size:18px;color:#fff}
+.step small{font-size:14px;color:#a9cbe5}
+.step:not(:last-child)::after{content:"";position:absolute;right:-28px;top:50%;width:20px;height:2px;background:var(--pink)}
+.step:not(:last-child)::before{content:"";position:absolute;right:-29px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--pink);border-right:0}
+.eqbox{height:130px;margin-bottom:8px;display:grid;place-items:center;font-size:clamp(17px,1.9vw,23px);font-weight:500;color:#fff;white-space:nowrap;text-align:center}
+.eqbox .hl{color:var(--pink)}
+.mlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}
+.mlitem{padding:16px 0;border-top:1px solid var(--line)}
+.mlitem p{margin:0;color:var(--mute);font-size:15.5px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;grid-auto-flow:dense;gap:12px}
+.gal button{all:unset;cursor:pointer;position:relative;overflow:hidden;border-radius:8px;background:var(--sea);display:block}
+.gal button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.gal .w{grid-column:span 2}
+.gal .t{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal button:hover img{transform:scale(1.03)}
+.gal span.c{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:14px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(5,18,34,.85))}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(4,14,26,.96);display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-height:100%}
+.lb img{max-width:100%;max-height:calc(100svh - 120px);object-fit:contain;border-radius:6px}
+.lb figcaption{color:#d6e6f3;font-size:15px;text-align:center;max-width:40em}
+.lb button{font:inherit;background:none;border:0;color:#fff;cursor:pointer;min-width:44px;min-height:44px;font-size:36px;line-height:1}
+.lbx{position:absolute;top:10px;right:14px}
+.contact{background:var(--sea);color:#e6f3fc}
+.contact h2{color:#fff}
+.contact .cols a{color:var(--sky)}
+.contact p{margin:0 0 8px}
+footer{background:#07192c;color:#8fb0cc;font-size:14px;padding:18px max(5vw,16px)}
+@media(prefers-reduced-motion:reduce){.gal img{transition:none}}
+@media(max-width:1180px){nav .links{display:none}}
+@media(max-width:1000px){.admin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.about .facts{grid-column:1/-1}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:12px}.fig{min-height:340px}.grid2,.repos,.cols,.mlgrid{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.pipe{grid-template-columns:minmax(0,1fr);gap:30px}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-22px;width:2px;height:14px}.step:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-26px;border:6px solid transparent;border-top:8px solid var(--pink);border-bottom:0}.eqbox{white-space:normal}.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gal button:nth-child(5){grid-column:span 2}.lb{grid-template-columns:40px minmax(0,1fr) 40px;padding:8px}}
+@media(max-width:520px){.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:280px}.card{grid-template-columns:minmax(0,1fr)}.pubs li,.list li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="wrap">
+  <span class="who">Jaime Burgos-García</span>
+  <div class="links">
+   <a href="#ml"><span class="es">Aprendizaje automático</span><span class="en">Machine learning</span></a>
+   <a href="#about"><span class="es">Perfil</span><span class="en">About</span></a>
+   <a href="#research"><span class="es">Investigación</span><span class="en">Research</span></a>
+   <a href="#publications"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+   <a href="#projects"><span class="es">Proyectos</span><span class="en">Projects</span></a>
+   <a href="#teaching"><span class="es">Docencia</span><span class="en">Teaching</span></a>
+   <a href="#admin"><span class="es">Gestión</span><span class="en">Administration</span></a>
+   <a href="#talks"><span class="es">Pláticas</span><span class="en">Talks</span></a>
+   <a href="#gallery"><span class="es">Galería</span><span class="en">Gallery</span></a>
+   <a href="#contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+   <button id="b-es" type="button" aria-pressed="true">ES</button>
+   <button id="b-en" type="button" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Jaime Burgos-García</h1>
+   <p class="role"><span class="es">Profesor Titular · Facultad de Ciencias Físico Matemáticas, Universidad Autónoma de Coahuila</span><span class="en">Full Professor · Faculty of Physical and Mathematical Sciences, Universidad Autónoma de Coahuila</span></p>
+   <p><span class="es">Soy matemático formado en la mecánica celeste y hoy me enfoco en el <b style="color:#fff">aprendizaje automático científico</b>: redes neuronales informadas por la física e identificación dispersa de dinámica no lineal, para aprender ecuaciones de movimiento a partir de datos, desde satélites hasta las estrellas que orbitan Sagitario A*.</span><span class="en">I am a mathematician trained in celestial mechanics, and today I focus on <b style="color:#fff">scientific machine learning</b>: physics-informed neural networks and sparse identification of nonlinear dynamics, to learn equations of motion from data, from satellites to the stars orbiting Sagittarius A*.</span></p>
+   <div class="chips">
+    <a class="hot" href="#ml"><span class="es">Aprendizaje automático científico</span><span class="en">Scientific machine learning</span></a>
+    <span><span class="es">Sistema Nacional de Investigadores, desde 2016</span><span class="en">National System of Researchers, since 2016</span></span>
+    <a href="https://orcid.org/0000-0002-0379-9327">ORCID</a>
+    <a href="https://scholar.google.com/citations?user=s17IBvsAAAAJ">Google Scholar</a>
+    <a href="#contact">jburgos@uadec.edu.mx</a>
+   </div>
+  </div>
+  <div class="fig">
+   <svg id="orbit" role="img" aria-label="Órbitas coorbitales en el marco rotatorio Sol–Júpiter"></svg>
+   <div class="cap"><span class="es">Marco rotatorio Sol–Júpiter: una órbita de herradura, como la de Jano y Epimeteo, y una órbita de renacuajo alrededor de L₄, como la del troyano (624) Héctor con su satélite Skamandrios (ilustración)</span><span class="en">Sun–Jupiter rotating frame: a horseshoe orbit, like that of Janus and Epimetheus, and a tadpole orbit around L₄, like that of the Trojan (624) Hektor with its moon Skamandrios (illustration)</span></div>
+  </div>
+ </div>
+</header>
+
+<section id="ml" class="band mlband">
+ <div class="wrap">
+  <h2><span class="es">Enfoque actual: aprendizaje automático científico</span><span class="en">Current focus: scientific machine learning</span></h2>
+  <p class="lead"><span class="es">La pregunta clásica de la mecánica celeste es qué movimiento producen unas ecuaciones dadas. En mi trabajo reciente invierto la pregunta: dadas las observaciones, ¿qué ecuaciones las producen? Para responderla combino redes neuronales que respetan las leyes físicas con métodos que eligen, entre muchos términos posibles, los pocos que de verdad gobiernan la dinámica.</span><span class="en">The classical question of celestial mechanics is what motion given equations produce. In my recent work I turn it around: given the observations, which equations produce them? To answer it I combine neural networks that respect physical laws with methods that pick, from many candidate terms, the few that actually govern the dynamics.</span></p>
+  <div class="pipe" aria-label="Datos, modelo, ecuación">
+   <div class="step"><svg viewBox="0 0 200 130" id="p1" aria-hidden="true"></svg><b><span class="es">Datos</span><span class="en">Data</span></b><small><span class="es">efemérides, astrometría y datos de rastreo</span><span class="en">ephemerides, astrometry and tracking data</span></small></div>
+   <div class="step"><svg viewBox="0 0 200 130" id="p2" aria-hidden="true"></svg><b><span class="es">Modelo</span><span class="en">Model</span></b><small><span class="es">biblioteca dispersa de términos (SINDy) o red neuronal informada por la física (PINN)</span><span class="en">sparse library of terms (SINDy) or physics-informed neural network (PINN)</span></small></div>
+   <div class="step"><div class="eqbox"><span>u″ + u = GM/h² + <span class="hl">3GMu²/c²</span></span></div><b><span class="es">Ecuación</span><span class="en">Equation</span></b><small><span class="es">por ejemplo, la ecuación de Binet con su corrección relativista</span><span class="en">for example, the Binet equation with its relativistic correction</span></small></div>
+  </div>
+  <div class="mlgrid">
+   <div class="mlitem"><h3><span class="es">Dinámica orbital con redes neuronales informadas por la física</span><span class="en">Orbital dynamics with physics-informed neural networks</span></h3><p><span class="es">Estimo los coeficientes de achatamiento de los planetas y aprendo la dinámica orbital de satélites a partir de datos de rastreo; también estudio estrategias para elegir los puntos donde la red se obliga a cumplir la ecuación.</span><span class="en">I estimate planetary oblateness coefficients and learn the orbital dynamics of satellites from tracking data; I also study strategies to choose the points where the network is forced to satisfy the equation.</span></p></div>
+   <div class="mlitem"><h3><span class="es">Dinámica relativista descubierta a partir de datos</span><span class="en">Relativistic dynamics discovered from data</span></h3><p><span class="es">Con identificación dispersa (SINDy) recupero ecuaciones de tipo Binet y parámetros post-newtonianos en el Sistema Solar y en las estrellas S que orbitan Sagitario A*, el agujero negro del centro de la Vía Láctea.</span><span class="en">With sparse identification (SINDy) I recover Binet-type equations and post-Newtonian parameters in the Solar System and in the S-stars orbiting Sagittarius A*, the black hole at the center of the Milky Way.</span></p></div>
+   <div class="mlitem"><h3><span class="es">Formación de estudiantes</span><span class="en">Training students</span></h3><p><span class="es">Coordino el programa de estancias de investigación “Identificación de dinámica no lineal a partir de datos y aprendizaje automático” (240 horas en cuatro meses), imparto un curso de temas selectos sobre estos métodos y dirijo tesis en el área (<a href="#projects">ver proyectos</a>).</span><span class="en">I run the research internship program “Data-driven identification of nonlinear dynamics and machine learning” (240 hours over four months), teach a special-topics course on these methods and supervise theses in the area (<a href="#projects">see projects</a>).</span></p></div>
+   <div class="mlitem"><h3><span class="es">Del cielo a las redes neuronales</span><span class="en">From the sky to neural networks</span></h3><p><span class="es">En la reunión anual de la sección mexicana de SIAM (2025) hablé de cómo el método de mínimos cuadrados nació en la mecánica celeste y llegó hasta el entrenamiento de redes neuronales. Trabajo con Python (NumPy, SciPy, pandas, PyTorch) y Google Colab con aceleración por GPU.</span><span class="en">At the 2025 annual meeting of the Mexican section of SIAM I spoke about how least squares was born in celestial mechanics and led to the training of neural networks. I work with Python (NumPy, SciPy, pandas, PyTorch) and Google Colab with GPU acceleration.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="about" class="band alt">
+ <div class="wrap about">
+  <figure class="portrait"><img src="img/retrato.jpg" alt="Jaime Burgos-García" width="440" height="550"></figure>
+  <div>
+   <h2><span class="es">Perfil</span><span class="en">About</span></h2>
+   <p class="lead"><span class="es">Estudio cómo se mueven cuerpos pequeños bajo la atracción de varios cuerpos mayores: órbitas periódicas, sus bifurcaciones y el movimiento caótico en problemas restringidos de cuatro cuerpos, con demostraciones asistidas por computadora. He dedicado buena parte de ese trabajo al sistema Sol–Júpiter–Héctor–Skamandrios, formado por el asteroide troyano (624) Héctor y su satélite. Hoy combino esa tradición con métodos basados en datos que recuperan las ecuaciones del movimiento a partir de observaciones.</span><span class="en">I study how small bodies move under the pull of several larger ones: periodic orbits, their bifurcations and chaotic motion in restricted four-body problems, with computer-assisted proofs. Much of that work has focused on the Sun–Jupiter–Hektor–Skamandrios system, formed by the Trojan asteroid (624) Hektor and its moon. Today I combine that tradition with data-driven methods that recover equations of motion from observations.</span></p>
+   <p><span class="es">Soy autor de artículos de investigación en revistas internacionales como <i>Nonlinearity</i>, <i>Journal of Nonlinear Science</i>, <i>Celestial Mechanics and Dynamical Astronomy</i>, <i>Communications in Nonlinear Science and Numerical Simulation</i> y <i>Astrophysics and Space Science</i>, además de artículos en revistas nacionales y de divulgación en español.</span><span class="en">I am the author of research articles in international journals such as <i>Nonlinearity</i>, <i>Journal of Nonlinear Science</i>, <i>Celestial Mechanics and Dynamical Astronomy</i>, <i>Communications in Nonlinear Science and Numerical Simulation</i> and <i>Astrophysics and Space Science</i>, as well as articles in national and outreach journals in Spanish.</span></p>
+   <p><span class="es">Pertenezco al Sistema Nacional de Investigadoras e Investigadores desde 2016 y al Sistema Estatal de Investigadores de Coahuila, tengo el reconocimiento de Perfil Deseable del Programa para el Desarrollo Profesional Docente y soy miembro de la Sociedad Matemática Mexicana, de la sección mexicana de la Society for Industrial and Applied Mathematics y de la American Mathematical Society.</span><span class="en">I have been a member of Mexico’s National System of Researchers since 2016 and belong to the State System of Researchers of Coahuila. I hold the Desirable Profile recognition of the Professional Teaching Development Program and am a member of the Mexican Mathematical Society, the Mexican section of the Society for Industrial and Applied Mathematics and the American Mathematical Society.</span></p>
+   <p><span class="es">Tengo casi dos décadas de experiencia docente, del bachillerato al posgrado, y he dirigido más de diez tesis de licenciatura. Coordiné la Licenciatura en Matemáticas Aplicadas de la Universidad Autónoma de Coahuila (2021–2024), presido la Academia de Análisis Numérico desde 2018 y presidí el comité de rediseño curricular de esa licenciatura (<a href="#admin">ver gestión académica</a>).</span><span class="en">I have nearly two decades of teaching experience, from high school to graduate level, and have supervised more than ten undergraduate theses. I coordinated the B.Sc. in Applied Mathematics at the Universidad Autónoma de Coahuila (2021–2024), have chaired the Numerical Analysis Faculty Board since 2018 and chaired the program’s curriculum redesign committee (<a href="#admin">see academic administration</a>).</span></p>
+  </div>
+  <ul class="facts">
+   <li><b>2017–</b><span><span class="es">Profesor Titular, Universidad Autónoma de Coahuila, Saltillo</span><span class="en">Full Professor, Universidad Autónoma de Coahuila, Saltillo</span></span></li>
+   <li><b>2015–16</b><span><span class="es">Estancia posdoctoral, Instituto Tecnológico Autónomo de México, Ciudad de México</span><span class="en">Postdoctoral fellow, Instituto Tecnológico Autónomo de México, Mexico City</span></span></li>
+   <li><b>2014</b><span><span class="es">Estancia posdoctoral, Yeshiva University, Nueva York</span><span class="en">Postdoctoral fellow, Yeshiva University, New York</span></span></li>
+   <li><b>2012–14</b><span><span class="es">Profesor Asociado, Universidad Autónoma Metropolitana, Iztapalapa</span><span class="en">Associate Professor, Universidad Autónoma Metropolitana, Iztapalapa</span></span></li>
+   <li><b>2013</b><span><span class="es">Doctorado en Matemáticas, Universidad Autónoma Metropolitana, Iztapalapa (asesor: Dr. Joaquín Delgado)</span><span class="en">Ph.D. in Mathematics, Universidad Autónoma Metropolitana, Iztapalapa (advisor: Dr. Joaquín Delgado)</span></span></li>
+   <li><b>2007</b><span><span class="es">Licenciatura en Matemáticas, Universidad Autónoma Metropolitana, Iztapalapa, con Medalla al Mérito Universitario</span><span class="en">B.Sc. in Mathematics, Universidad Autónoma Metropolitana, Iztapalapa, Medal of University Merit</span></span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="research" class="band">
+ <div class="wrap">
+  <h2><span class="es">Dinámica y mecánica celeste</span><span class="en">Dynamics and celestial mechanics</span></h2>
+  <div class="grid2" id="lines"></div>
+ </div>
+</section>
+
+<section id="publications" class="band alt">
+ <div class="wrap">
+  <h2><span class="es">Publicaciones</span><span class="en">Publications</span></h2>
+  <p class="intro"><span class="es">La lista completa y las citas están en</span><span class="en">The full list and citations are on</span> <a href="https://scholar.google.com/citations?user=s17IBvsAAAAJ">Google Scholar</a>.</p>
+  <div class="sub"><span class="es">Artículos de investigación</span><span class="en">Research articles</span></div>
+  <ul class="pubs" id="pubs-r"></ul>
+  <div class="sub"><span class="es">Artículos en revistas nacionales y de divulgación (en español)</span><span class="en">National and outreach articles (in Spanish)</span></div>
+  <ul class="pubs" id="pubs-n"></ul>
+ </div>
+</section>
+
+<section id="projects" class="band">
+ <div class="wrap">
+  <h2><span class="es">Proyectos con estudiantes</span><span class="en">Student projects</span></h2>
+  <p class="intro"><span class="es">Código abierto que surgió de tesis de licenciatura en las que he trabajado con mis estudiantes: aprendizaje de ecuaciones a partir de datos y cálculo de variedades invariantes.</span><span class="en">Open-source code that grew out of undergraduate theses I have worked on with my students: learning equations from data and computing invariant manifolds.</span></p>
+  <div class="repos">
+   <article class="repo">
+    <div class="art"><svg id="art1" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <div class="body">
+     <h3><span class="es">Redescubriendo a Einstein: la precesión de Mercurio con SINDy</span><span class="en">Rediscovering Einstein: Mercury’s precession with SINDy</span></h3>
+     <p><span class="es">¿Puede un algoritmo redescubrir la relatividad general a partir de datos? Se aplica la identificación dispersa a unos 200 años de efemérides de Mercurio del Jet Propulsion Laboratory de la NASA, sin información previa de la física. En cinco experimentos el método selecciona la ley de fuerza y la corrección post-newtoniana; incluye un sitio interactivo y el código para reproducir los resultados.</span><span class="en">Can an algorithm rediscover general relativity from data? Sparse identification is applied to about 200 years of Mercury ephemerides from NASA’s Jet Propulsion Laboratory, with no prior physics. Across five experiments the method selects the force law and the post-Newtonian correction; an interactive site and reproducible code are included.</span></p>
+     <p><span class="es">Tesis de licenciatura de Cristopher Eduardo Barrón Ramos (Ingeniería Física), bajo mi dirección.</span><span class="en">Undergraduate thesis of Cristopher Eduardo Barrón Ramos (Engineering Physics), under my supervision.</span></p>
+     <a class="go" href="https://github.com/eduardesh/Mercury-precession-SINDy-CEBR"><span class="es">Ver el proyecto en GitHub →</span><span class="en">View the project on GitHub →</span></a>
+    </div>
+   </article>
+   <article class="repo">
+    <div class="art"><svg id="art2" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <div class="body">
+     <h3><span class="es">Variedades invariantes en un motor de simulación visual</span><span class="en">Invariant manifolds in a visual simulation engine</span></h3>
+     <p><span class="es">Motor gráfico en OpenGL para explorar matemáticas de forma visual: funciones complejas en la esfera de Riemann, superficies implícitas, campos vectoriales y sus flujos, y la dinámica del sistema de Lorenz, incluido el crecimiento de sus variedades invariantes. Cada simulación es un módulo independiente sobre una biblioteca común.</span><span class="en">An OpenGL graphics engine for exploring mathematics visually: complex functions on the Riemann sphere, implicit surfaces, vector fields and their flows, and the dynamics of the Lorenz system, including the growth of its invariant manifolds. Each simulation is a self-contained module on a shared library.</span></p>
+     <p><span class="es">Desarrollado por Andrés Sevilla Lan en su tesis de licenciatura “Construcción de variedades invariantes de puntos de equilibrio en sistemas dinámicos”, en la que participé.</span><span class="en">Developed by Andrés Sevilla Lan for his undergraduate thesis “Construcción de variedades invariantes de puntos de equilibrio en sistemas dinámicos” (Constructing invariant manifolds of equilibrium points in dynamical systems), in which I took part.</span></p>
+     <a class="go" href="https://github.com/andressev/DynamicalSystems_engine"><span class="es">Ver el proyecto en GitHub →</span><span class="en">View the project on GitHub →</span></a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="teaching" class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2><span class="es">Docencia</span><span class="en">Teaching</span></h2>
+   <ul class="list">
+    <li><span>2017–</span><span><span class="es">Universidad Autónoma de Coahuila: Análisis Numérico; Ecuaciones Diferenciales Ordinarias y Parciales; Sistemas Dinámicos y Sistemas Dinámicos Aplicados; temas selectos de aprendizaje automático científico. Tutor académico del Programa Institucional de Tutorías.</span><span class="en">Universidad Autónoma de Coahuila: Numerical Analysis; Ordinary and Partial Differential Equations; Dynamical Systems and Applied Dynamical Systems; special topics in scientific machine learning. Academic tutor in the Institutional Tutoring Program.</span></span></li>
+    <li><span>2012–16</span><span><span class="es">Universidad Autónoma Metropolitana e Instituto Tecnológico Autónomo de México: Cálculo; Álgebra Lineal; Análisis Numérico; Introducción a la Optimización; Ecuaciones Diferenciales Ordinarias y con Retardo; Ecuaciones Diferenciales Parciales; Sistemas Dinámicos; Mecánica Clásica; Modelos Matemáticos y Simulación; Geometría Diferencial aplicada a Sistemas Dinámicos; Numérica Rigurosa en Física.</span><span class="en">Universidad Autónoma Metropolitana and Instituto Tecnológico Autónomo de México: Calculus; Linear Algebra; Numerical Analysis; Introduction to Optimization; Ordinary and Delay Differential Equations; Partial Differential Equations; Dynamical Systems; Classical Mechanics; Mathematical Models and Simulation; Differential Geometry applied to Dynamical Systems; Rigorous Numerics in Physics.</span></span></li>
+   </ul>
+   <div class="sub" style="margin-top:28px"><span class="es">Servicio y distinciones</span><span class="en">Service and honors</span></div>
+   <ul class="list" id="service"></ul>
+  </div>
+  <div>
+   <h2><span class="es">Tesis dirigidas</span><span class="en">Thesis supervision</span></h2>
+   <ul class="list" id="theses"></ul>
+  </div>
+ </div>
+</section>
+
+<section id="admin" class="band">
+ <div class="wrap">
+  <h2><span class="es">Gestión académica</span><span class="en">Academic administration</span></h2>
+  <p class="intro"><span class="es">Además de la investigación y la docencia, he coordinado programas, academias y comités en la Universidad Autónoma de Coahuila.</span><span class="en">Alongside research and teaching, I have led programs, faculty boards and committees at the Universidad Autónoma de Coahuila.</span></p>
+  <div class="admin">
+   <div class="adm"><div class="yr">2021–2024</div><h3><span class="es">Coordinador de la Licenciatura en Matemáticas Aplicadas</span><span class="en">Coordinator of the B.Sc. in Applied Mathematics</span></h3><p><span class="es">Coordiné las actividades académicas, docentes y de difusión del programa.</span><span class="en">I coordinated the program’s academic, teaching and outreach activities.</span></p></div>
+   <div class="adm"><div class="yr"><span class="es">2018–hoy</span><span class="en">2018–present</span></div><h3><span class="es">Presidente de la Academia de Análisis Numérico</span><span class="en">Chair of the Numerical Analysis Faculty Board</span></h3><p><span class="es">Coordino el contenido y la impartición de los cursos de análisis numérico de las licenciaturas en Matemáticas Aplicadas e Ingeniería Física.</span><span class="en">I coordinate the content and teaching of the numerical courses in the B.Sc. programs in Applied Mathematics and Engineering Physics.</span></p></div>
+   <div class="adm"><div class="yr">2018–2019</div><h3><span class="es">Presidente del comité de rediseño curricular</span><span class="en">Chair of the curriculum redesign committee</span></h3><p><span class="es">Encabecé el rediseño del plan de estudios de la Licenciatura en Matemáticas Aplicadas.</span><span class="en">I led the redesign of the B.Sc. in Applied Mathematics curriculum.</span></p></div>
+  </div>
+  <div class="sub"><span class="es">Otras actividades</span><span class="en">Other activities</span></div>
+  <ul class="list">
+   <li><span>2024</span><span><span class="es">Coordinador del área de Sistemas Dinámicos en el 57° Congreso de la Sociedad Matemática Mexicana, Durango</span><span class="en">Coordinator of the Dynamical Systems area at the 57th Congress of the Mexican Mathematical Society, Durango</span></span></li>
+   <li><span></span><span><span class="es">Diseño de exámenes de admisión para la Maestría en Educación Matemática</span><span class="en">Design of admission examinations for the M.Sc. in Mathematics Education</span></span></li>
+   <li><span></span><span><span class="es">Organización de concursos de cálculo (derivadas e integrales) para estudiantes</span><span class="en">Organization of calculus competitions (derivatives and integrals) for students</span></span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="talks" class="band alt">
+ <div class="wrap cols">
+  <div>
+   <h2><span class="es">Pláticas seleccionadas</span><span class="en">Selected talks</span></h2>
+   <ul class="list" id="talks-top"></ul>
+   <details><summary><span class="es">Ver todas las pláticas</span><span class="en">Show all talks</span></summary><ul class="list" id="talks-more"></ul></details>
+  </div>
+  <div>
+   <h2><span class="es">Eventos organizados</span><span class="en">Events organized</span></h2>
+   <ul class="list" id="events"></ul>
+  </div>
+ </div>
+</section>
+
+<section id="gallery" class="band">
+ <div class="wrap">
+  <h2><span class="es">Galería</span><span class="en">Gallery</span></h2>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+<div class="lb" id="lb" hidden><button type="button" class="lbx" id="lbx" aria-label="Cerrar / Close">×</button><button type="button" class="lbn" id="lbp" aria-label="Anterior / Previous">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button type="button" class="lbn" id="lbnx" aria-label="Siguiente / Next">›</button></div>
+
+<section id="contact" class="band contact">
+ <div class="wrap">
+  <h2><span class="es">Contacto</span><span class="en">Contact</span></h2>
+  <div class="cols">
+   <div>
+    <p>Facultad de Ciencias Físico Matemáticas</p>
+    <p>Universidad Autónoma de Coahuila, Saltillo, Coahuila, <span class="es">México</span><span class="en">Mexico</span></p>
+   </div>
+   <div>
+    <p><span class="es">Correo:</span><span class="en">Email:</span> <a href="mailto:jburgos@uadec.edu.mx">jburgos@uadec.edu.mx</a></p>
+    <p>ORCID: <a href="https://orcid.org/0000-0002-0379-9327">0000-0002-0379-9327</a></p>
+    <p>Google Scholar: <a href="https://scholar.google.com/citations?user=s17IBvsAAAAJ"><span class="es">perfil y citas</span><span class="en">profile and citations</span></a></p>
+   </div>
+  </div>
+ </div>
+</section>
+<footer><span class="es">Prototipo · noviembre de 2026</span><span class="en">Prototype · November 2026</span></footer>
+
+<script>
+{
+const L=(es,en)=>`<span class="es">${es}</span><span class="en">${en}</span>`;
+const MLtag=`<span class="tag">${L('Aprendizaje automático','Machine learning')}</span>`;
+
+/* research lines */
+const ico={
+ orbit:'<circle cx="32" cy="32" r="22" fill="none" stroke="#8fd3ff" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#0a2540"/><circle cx="54" cy="32" r="4" fill="#ff5c8a"/>',
+ man:'<path d="M6 50 C20 50 26 14 58 12" fill="none" stroke="#8fd3ff" stroke-width="2"/><path d="M6 14 C24 14 30 48 58 52" fill="none" stroke="#0a2540" stroke-width="2"/><circle cx="31" cy="32" r="4" fill="#ff5c8a"/>',
+ car:'<g fill="none" stroke="#8fd3ff" stroke-width="2">'+[0,1,2,3].map(i=>`<path d="M4 ${16+i*11} C20 ${10+i*11} 40 ${22+i*11} 60 ${16+i*11}"/>`).join('')+'</g><circle cx="22" cy="27" r="4" fill="#ff5c8a"/>',
+ ml:'<g fill="#8fd3ff">'+[0,1,2,3,4,5].map(i=>`<rect x="${6+i*9}" y="${50-[10,36,6,28,4,16][i]}" width="6" height="${[10,36,6,28,4,16][i]}"/>`).join('')+'</g><rect x="15" y="14" width="6" height="36" fill="#ff5c8a"/><rect x="33" y="22" width="6" height="28" fill="#ff5c8a"/>'
+};
+const lines=[
+ [ico.orbit,L('Dinámica hamiltoniana y mecánica celeste','Hamiltonian dynamics and celestial mechanics'),L('Estudio problemas restringidos de cuatro cuerpos y el problema de Hill: órbitas periódicas, órbitas de herradura y difusión de Arnold, con aplicaciones al sistema Sol–Júpiter–Héctor–Skamandrios. También trabajo en aspectos geométricos de las fuerzas centrales, como el teorema de Bertrand y la isocronía.','I study restricted four-body problems and Hill’s problem: periodic orbits, horseshoe orbits and Arnold diffusion, with applications to the Sun–Jupiter–Hektor–Skamandrios system. I also work on geometric aspects of central forces, such as Bertrand’s theorem and isochrony.')],
+ [ico.man,L('Variedades invariantes y numérica rigurosa','Invariant manifolds and rigorous numerics'),L('Uso el método de parametrización y demostraciones de existencia asistidas por computadora para calcular variedades estables e inestables y probar la existencia de órbitas periódicas.','I use the parameterization method and computer-assisted proofs to compute stable and unstable manifolds and to prove the existence of periodic orbits.')],
+ [ico.car,L('Sistemas dinámicos en el tráfico vehicular','Dynamical systems in traffic flow'),L('Analizo modelos de seguimiento vehicular con y sin retardo (transformada de Laplace, funciones especiales, resonancia), simulo el tráfico a escala microscópica y aplico modelos de sincronización de tipo Kuramoto al control de semáforos.','I analyze car-following models with and without delay (Laplace transform, special functions, resonance), simulate traffic at the microscopic scale and apply Kuramoto-type synchronization models to the control of traffic signals.')]
+];
+document.getElementById('lines').innerHTML=lines.map(l=>`<div class="card"><svg viewBox="0 0 64 64" aria-hidden="true">${l[0]}</svg><div><h3>${l[1]}</h3><p>${l[2]}</p></div></div>`).join('')+
+ `<a class="card" href="#ml"><svg viewBox="0 0 64 64" aria-hidden="true">${ico.ml}</svg><div><h3>${L('También: aprendizaje automático científico','Also: scientific machine learning')}</h3><p>${L('Llevo estas mismas preguntas al terreno de los datos, con redes neuronales informadas por la física e identificación dispersa de dinámica aplicadas a la mecánica celeste y a la relatividad.','I bring these same questions to data, with physics-informed neural networks and sparse identification of dynamics applied to celestial mechanics and relativity.')}</p><span class="more">${L('Ver mi enfoque actual →','See my current focus →')}</span></div></a>`;
+
+/* publications */
+const CM='Celestial Mechanics and Dynamical Astronomy',AS='Astrophysics and Space Science';
+const R=[
+ [2026,'J. Burgos-García, A. Bengochea, L. Franco-Pérez, J. A. Arredondo','Geometrical aspects of central force problems with quadratic potentials','Physica D: Nonlinear Phenomena',L('en segunda revisión','under second review')],
+ [2025,'J. Burgos-García, M. Gidea, C. Sierpe','Arnold diffusion in the elliptic Hill four-body problem: geometric method and numerical verification','Nonlinearity 38(9), 095016'],
+ [2024,'A. Bengochea, J. Burgos-García, E. Pérez-Chavela','Symmetric periodic orbits near binary collision in a restricted four-body problem for the figure-eight choreography',CM+' 136, 42'],
+ [2022,'J. Burgos-García, A. Bengochea, L. Franco-Pérez','The spatial Hill four-body problem I: An exploration of basic invariant sets','Communications in Nonlinear Science and Numerical Simulation 108'],
+ [2020,'J. Burgos-García, A. Celletti, C. Gales, M. Gidea, W.-T. Lam','Hill four-body problem with oblate bodies: an application to the Sun–Jupiter–Hektor–Skamandrios system','Journal of Nonlinear Science 30, 2925–2970','','10.1007/s00332-020-09640-x'],
+ [2019,'J. Burgos-García, J.-P. Lessard, J. D. Mireles James','Spatial periodic orbits in the equilateral circular restricted four-body problem: computer-assisted proofs of existence',CM+' 131, 2','','10.1007/s10569-018-9879-8'],
+ [2017,'J. Burgos-García, A. Bengochea','Horseshoe orbits in the restricted four-body problem',AS+' 362, 212','','10.1007/s10509-017-3193-x'],
+ [2016,'J. Burgos-García','Families of periodic orbits in the planar Hill’s four-body problem',AS+' 361(11), 353','','10.1007/s10509-016-2943-5'],
+ [2015,'J. Burgos-García, M. Gidea','Hill’s approximation in a restricted four-body problem',CM+' 122, 117–141','','10.1007/s10569-015-9612-9'],
+ [2013,'J. Burgos-García, J. Delgado','On the “blue sky catastrophe” termination in the restricted four-body problem',CM+' 117, 113–136','','10.1007/s10569-013-9498-3'],
+ [2013,'J. Burgos-García, J. Delgado','Periodic orbits in the restricted four-body problem with two equal masses',AS+' 345, 247–263','','10.1007/s10509-012-1118-2'],
+ [2012,'J. Burgos-García','Regularization in the restricted four-body problem','Aportaciones Matemáticas, Memorias de la Sociedad Matemática Mexicana 45, 1–13']
+];
+const N=[
+ [2026,'J. Burgos-García, S. Rodríguez','El origen de los polinomios de Laguerre: traducción comentada de “Sur l’intégrale ∫ e⁻ˣ x⁻¹ dx”','SahuarUS',L('aceptado','accepted')],
+ [2025,'P. Reyes Pérez, C. Ramos Durán, J. Burgos-García','Un panorama de los automovilistas y sus hábitos al volante en Saltillo, Coahuila','MIXBA’AL, Revista Metropolitana de Matemáticas 16, 61–75'],
+ [2023,'R. A. Salas-Vega, J. Burgos-García','Aspectos analíticos y geométricos de un modelo epidemiológico con dinámica de población','SahuarUS 7, 29–51'],
+ [2022,'S. Rodríguez Rodríguez, J. Saucedo Zul, J. Burgos-García','La curvatura del espacio-tiempo: del papel a la aplicación práctica','Revista Estudios de la Ciénega 4, 151–162',L('divulgación','outreach')],
+ [2020,'J. Burgos-García, S. Rodríguez Rodríguez','El método de la parametrización para variedades invariantes de puntos de equilibrio de ecuaciones diferenciales ordinarias','Abstraction &amp; Application 30, 64–81',L('divulgación','outreach')],
+ [2019,'J. Burgos-García, S. Rodríguez Rodríguez','Un vistazo al método de Taylor con diferenciación automática para problemas de valor inicial','Abstraction &amp; Application 23, 35–45',L('divulgación','outreach')]
+];
+const pub=p=>`<li><span class="y">${p[0]}</span><div><div class="t">${p[2]}${p[4]?`<span class="tag">${p[4]}</span>`:''}</div><div class="a">${p[1]}</div><div class="v"><i>${p[3]}</i>${p[5]?` · <a href="https://doi.org/${p[5]}">DOI</a>`:''}</div></div></li>`;
+document.getElementById('pubs-r').innerHTML=R.map(pub).join('');
+document.getElementById('pubs-n').innerHTML=N.map(pub).join('');
+
+/* theses */
+const T=[
+ [2026,'Cristopher Eduardo Barrón Ramos','Redescubrimiento de la precesión relativista del perihelio de Mercurio con Machine Learning: identificación dispersa de dinámica no lineal (SINDy)',0,1],
+ [2026,'A. Maldonado Vega','Un vistazo a las redes neuronales informadas por la física y sus aplicaciones',0,1],
+ [2025,'E. R. Vázquez Piña','Análisis y pronósticos de los fenómenos El Niño y La Niña',1],
+ [2024,'A. Herrera-Salazar','Ecuaciones diferenciales con retardo para el estudio del tráfico vehicular'],
+ [2023,'V. A. Becerril-Solano','Ecuaciones diferenciales lineales con coeficientes variables y sus aplicaciones'],
+ [2023,'R. A. Salas-Vega','Aspectos analíticos y geométricos de modelos epidemiológicos con dinámica de población'],
+ [2022,'K. G. Rodríguez-Beck','Doblete de isoespín en la representación (1,0) ⊕ (0,1) del grupo de Lorentz como modelo de materia oscura',1],
+ [2021,'J. Castillo-Díaz','Dinámica de cuerpos menores en el Sistema Solar sujetos a perturbaciones gravitacionales'],
+ [2021,'M. A. Padilla del Bosque','Mejoras de un algoritmo heurístico para un problema de ruteo de transporte escolar'],
+ [2020,'C. J. Meza-Medina','Modelos deterministas en epidemiología: una aplicación del sarampión en México'],
+ [2019,'J. A. Gallardo-Monroy','Métodos hash para búsqueda de datos etiquetados en espacios de dimensión alta',1]
+];
+document.getElementById('theses').innerHTML=T.map(t=>`<li><span>${t[0]}</span><span>${t[2]}<br><em>${t[1]}${t[3]?' · '+L('codirección','co-supervisor'):''}</em>${t[4]?MLtag:''}</span></li>`).join('')+
+ `<li><span>2018</span><span>${L('Sinodal externo de tesis doctoral, University of Victoria, Canadá','External examiner, Ph.D. thesis, University of Victoria, Canada')}<br><em>S. Alhowaity</em></span></li>`;
+
+/* service and honors (coordinations at the end) */
+const S=[
+ ['2016–',L('Miembro del Sistema Nacional de Investigadoras e Investigadores','Member of the National System of Researchers')],
+ [L('Actual','Current'),L('Miembro del Sistema Estatal de Investigadores de Coahuila','Member of the State System of Researchers of Coahuila')],
+ ['2018–',L('Perfil Deseable del Programa para el Desarrollo Profesional Docente, Secretaría de Educación Pública','Desirable Profile, Professional Teaching Development Program, Ministry of Public Education')],
+ ['2014–',L('Árbitro de <i>Celestial Mechanics and Dynamical Astronomy</i>, <i>Physica D</i>, <i>Communications in Nonlinear Science and Numerical Simulation</i> y <i>Astrophysics and Space Science</i>, entre otras','Referee for <i>Celestial Mechanics and Dynamical Astronomy</i>, <i>Physica D</i>, <i>Communications in Nonlinear Science and Numerical Simulation</i> and <i>Astrophysics and Space Science</i>, among others')],
+ ['2020–',L('Revisor de <i>Mathematical Reviews</i>, American Mathematical Society','Reviewer for <i>Mathematical Reviews</i>, American Mathematical Society')],
+ ['2007',L('Medalla al Mérito Universitario, Universidad Autónoma Metropolitana','Medal of University Merit, Universidad Autónoma Metropolitana')],
+ ['2021–24',L('Coordinador de la Licenciatura en Matemáticas Aplicadas','Coordinator of the B.Sc. in Applied Mathematics')],
+ ['2018–',L('Presidente de la Academia de Análisis Numérico','Chair of the Numerical Analysis Faculty Board')]
+];
+document.getElementById('service').innerHTML=S.map(s=>`<li><span>${s[0]}</span><span>${s[1]}</span></li>`).join('');
+
+/* talks */
+const K=[
+ ['2025','Los orígenes del método de mínimos cuadrados: de la mecánica celeste a las redes neuronales'+MLtag,L('Reunión anual de la sección mexicana de SIAM, Tuxtla Gutiérrez','Annual Meeting of the Mexican section of SIAM, Tuxtla Gutiérrez')],
+ ['2024','Dynamical and computational aspects for the computation of invariant manifolds','12th Workshop on Geometry and Dynamical Systems, Hermosillo'],
+ ['2024','Periodic orbits in some gravitationally perturbed environments',L('Joint Mathematics Meetings, sesión especial de la American Mathematical Society, San Francisco','Joint Mathematics Meetings, American Mathematical Society special session, San Francisco')],
+ ['2022','Some fresh periodic orbits for a restricted four-body problem',L('Eighth International Meeting on Celestial Mechanics, Universidad de Roma Tor Vergata','Eighth International Meeting on Celestial Mechanics, University of Rome Tor Vergata')],
+ ['2021','Extendiendo la dinámica del problema espacial de Hill',L('V Reunión Conjunta de la Real Sociedad Matemática Española y la Sociedad Matemática Mexicana (en línea)','5th Joint Meeting of the Royal Spanish Mathematical Society and the Mexican Mathematical Society (online)')],
+ ['2020','Orbital motion in gravitationally perturbed environments',L('Congreso en honor de los 80 años de Donald Saari, Puebla','Congress in honor of Donald Saari’s 80th birthday, Puebla')],
+ ['2019','Pruebas de existencia de objetos invariantes en un sistema no lineal por medio de análisis a posteriori de aproximaciones rigurosas','XXVIII Escuela Nacional de Optimización y Análisis Numérico, Zacatecas'],
+ ['2019','On the dynamics of a four-body problem: an application to the Sun–Jupiter–Hektor–Skamandrios system','8th Workshop on Geometry and Dynamical Systems, Guaymas'],
+ ['2018','Horseshoe motions in a four-body problem',L('Seminario de Física Matemática, Yeshiva University, Nueva York','Mathematical Physics Seminar, Yeshiva University, New York')],
+ ['2016','The restricted four-body problem in the Solar System and beyond','11th AIMS Conference on Dynamical Systems, Differential Equations and Applications, Orlando'],
+ ['2016','Computational aspects in the restricted four-body problem','11th AIMS Conference on Dynamical Systems, Differential Equations and Applications, Orlando'],
+ ['2015','A mechanism of diffusion in the elliptic Hill four-body problem',L('Taller sobre sistemas hamiltonianos y mecánica celeste, Casa Matemática Oaxaca','Workshop on Hamiltonian Systems and Celestial Mechanics, Casa Matemática Oaxaca')],
+ ['2015','El problema de Hill en un problema de cuatro cuerpos',L('Seminario de Ecuaciones Diferenciales y Geometría, Universidad Autónoma Metropolitana','Differential Equations and Geometry Seminar, Universidad Autónoma Metropolitana')],
+ ['2014','Few-body problems: models to understand the dynamics of the Solar System','10th AIMS Conference, Universidad Autónoma de Madrid'],
+ ['2014','Homoclinic orbits in the restricted four-body problem','Computational and Applied Mathematics Seminar, Rutgers University'],
+ ['2013','The Hamiltonian–Hopf bifurcation in the restricted four-body problem',L('Seminario de Ecuaciones Diferenciales y Geometría, Universidad Autónoma Metropolitana','Differential Equations and Geometry Seminar, Universidad Autónoma Metropolitana')],
+ ['2013','The blue sky catastrophe',L('26 aniversario de la Facultad de Ciencias Físico Matemáticas, Universidad Autónoma de Coahuila','26th anniversary of the Faculty of Physical and Mathematical Sciences, Universidad Autónoma de Coahuila')],
+ ['2012','The blue sky catastrophe in the restricted four-body problem',L('Seminario de posgrado, Centro de Investigación en Matemáticas, Guanajuato','Graduate seminar, Centro de Investigación en Matemáticas, Guanajuato')],
+ ['2011','Periodic orbits in the equilateral restricted four-body problem',L('XLIV Congreso de la Sociedad Matemática Mexicana, San Luis Potosí','44th Congress of the Mexican Mathematical Society, San Luis Potosí')],
+ ['2009','Analytic continuation of periodic orbits in the restricted three-body problem',L('XLII Congreso de la Sociedad Matemática Mexicana, Zacatecas','42nd Congress of the Mexican Mathematical Society, Zacatecas')]
+];
+const talk=k=>`<li><span>${k[0]}</span><span>${k[1]}<br><em>${k[2]}</em></span></li>`;
+document.getElementById('talks-top').innerHTML=K.slice(0,6).map(talk).join('');
+document.getElementById('talks-more').innerHTML=K.slice(6).map(talk).join('');
+
+const E=[
+ ['2026',L('Organizador de <i>New and Classical Trends in Celestial Mechanics</i>, Instituto Tecnológico Autónomo de México','Organizer of <i>New and Classical Trends in Celestial Mechanics</i>, Instituto Tecnológico Autónomo de México')],
+ ['2025',L('Organizador del minisimposio <i>Dynamical Systems: From Theory to Applications</i>, reunión anual de la sección mexicana de SIAM, Tuxtla Gutiérrez','Organizer of the minisymposium <i>Dynamical Systems: From Theory to Applications</i>, annual meeting of the Mexican section of SIAM, Tuxtla Gutiérrez')],
+ ['2024',L('Coordinador del área de Sistemas Dinámicos, 57° Congreso de la Sociedad Matemática Mexicana, Durango','Coordinator of the Dynamical Systems area, 57th Congress of the Mexican Mathematical Society, Durango')],
+ ['2023',L('Organizador del minisimposio de Sistemas Dinámicos, reunión anual de la sección mexicana de SIAM, Ciudad de México','Organizer of the Dynamical Systems minisymposium, annual meeting of the Mexican section of SIAM, Mexico City')]
+];
+document.getElementById('events').innerHTML=E.map(s=>`<li><span>${s[0]}</span><span>${s[1]}</span></li>`).join('');
+
+/* language */
+const setLang=l=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+ document.getElementById('b-es').setAttribute('aria-pressed',l==='es');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('jbg-lang',l)}catch(e){}};
+document.getElementById('b-es').addEventListener('click',()=>setLang('es'));
+document.getElementById('b-en').addEventListener('click',()=>setLang('en'));
+let saved=null;try{saved=localStorage.getItem('jbg-lang')}catch(e){}
+setLang(saved||((navigator.language||'es').startsWith('es')?'es':'en'));
+
+/* hero: co-orbital motion in the Sun–Jupiter rotating frame */
+const s=document.getElementById('orbit');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D=Math.PI/180;
+let raf=0,geo=null;
+const pos=(r,a)=>[geo.cx+r*Math.cos(a),geo.cy-r*Math.sin(a)];
+const ring=(fc,half,w)=>{const R=geo.R,pts=[],n=160,m=40;
+ const cap=(f,sgn,from,to)=>{const c=pos(R,f),ur=[Math.cos(f),-Math.sin(f)],ut=[-Math.sin(f),-Math.cos(f)];for(let i=0;i<=m;i++){const p=from+(to-from)*i/m;pts.push([c[0]+w*(Math.cos(p)*ur[0]+sgn*Math.sin(p)*ut[0]),c[1]+w*(Math.cos(p)*ur[1]+sgn*Math.sin(p)*ut[1])])}};
+ for(let i=0;i<=n;i++)pts.push(pos(R+w,fc+half-2*half*i/n));
+ cap(fc-half,-1,0,Math.PI);
+ for(let i=0;i<=n;i++)pts.push(pos(R-w,fc-half+2*half*i/n));
+ cap(fc+half,1,Math.PI,0);
+ return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ geo={cx:W/2,cy:H*0.42,R:Math.min(W*0.36,H*0.33)};
+ const {cx,cy,R}=geo,J=pos(R,0),L4=pos(R,60*D),L5=pos(R,-60*D),HS=ring(Math.PI,156*D,R*0.1),TP=ring(62*D,24*D,R*0.04);
+ const lab=(p,a,t)=>{const q=pos(R*1.17,a);return `<path d="M${p[0]-5} ${p[1]}h10M${p[0]} ${p[1]-5}v10" stroke="#9cc3e0" stroke-width="1.4"/><text x="${q[0]}" y="${q[1]+5}" fill="#9cc3e0" font-size="14" text-anchor="middle">${t}</text>`};
+ s.innerHTML=`<defs><radialGradient id="sun" cx="40%" cy="35%"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#f2b84b"/></radialGradient><radialGradient id="jup" cx="35%" cy="30%"><stop offset="0" stop-color="#fbe7c6"/><stop offset="1" stop-color="#c98a4b"/></radialGradient></defs>
+ <circle cx="${cx}" cy="${cy}" r="${R*0.45}" fill="none" stroke="#1f4a73" stroke-dasharray="2 6"/>
+ <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2c5d8a" stroke-dasharray="3 5"/>
+ <circle cx="${cx}" cy="${cy}" r="${R*1.38}" fill="none" stroke="#1f4a73" stroke-dasharray="2 6"/>
+ <path d="${HS}" fill="none" stroke="#8fd3ff" stroke-width="8" opacity=".08"/>
+ <path id="hsp" d="${HS}" fill="none" stroke="#8fd3ff" stroke-width="1.6"/>
+ <path id="tpp" d="${TP}" fill="none" stroke="#ffd2de" stroke-width="1.4" opacity=".9"/>
+ ${lab(L4,60*D,'L₄')}${lab(L5,-60*D,'L₅')}
+ <circle cx="${cx}" cy="${cy}" r="${Math.max(14,R*0.12)}" fill="url(#sun)"/>
+ <circle cx="${J[0]}" cy="${J[1]}" r="${Math.max(9,R*0.065)}" fill="url(#jup)"/>
+ <path d="M${J[0]-R*0.06} ${J[1]-2}h${R*0.12}" stroke="#a8693a" stroke-width="1.6" opacity=".7"/>
+ <circle id="hb" r="5" fill="#ff5c8a"/>
+ <g id="hk"><ellipse cx="-3.2" cy="0" rx="4.6" ry="3.6" fill="#ffb3c6"/><ellipse cx="3.2" cy="0" rx="4.2" ry="3.3" fill="#ff8fab"/><circle id="sk" r="1.8" fill="#fff"/></g>`;
+ const hb=document.getElementById('hb'),hk=document.getElementById('hk'),sk=document.getElementById('sk'),hp=document.getElementById('hsp'),tp=document.getElementById('tpp'),hl=hp.getTotalLength(),tl=tp.getTotalLength();
+ cancelAnimationFrame(raf);
+ const t0=performance.now();
+ const step=now=>{const t=(now-t0)/1000;
+  const a=hp.getPointAtLength((t/24%1)*hl);hb.setAttribute('cx',a.x);hb.setAttribute('cy',a.y);
+  const b=tp.getPointAtLength((t/14%1)*tl);hk.setAttribute('transform',`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(t*40)%360})`);
+  const w=-t*3.2;sk.setAttribute('cx',(13*Math.cos(w)).toFixed(1));sk.setAttribute('cy',(13*Math.sin(w)).toFixed(1));
+  if(!reduce)raf=requestAnimationFrame(step)};
+ step(t0+4000);
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* pipeline */
+{
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+let d1='<ellipse cx="100" cy="65" rx="70" ry="44" fill="none" stroke="#2c5d8a" stroke-dasharray="3 5"/>';
+for(let i=0;i<34;i++){const t=i/34*6.283;d1+=`<circle cx="${(100+70*Math.cos(t)+(rnd()-.5)*10).toFixed(1)}" cy="${(65+44*Math.sin(t)+(rnd()-.5)*10).toFixed(1)}" r="2.6" fill="#8fd3ff"/>`}
+document.getElementById('p1').innerHTML=d1+'<circle cx="88" cy="65" r="6" fill="#f2b84b"/>';
+const terms=['1','u','u²','u³','u⁴','u′','uu′','sin','cos'];const keep=[0,1,2];
+let d2='';terms.forEach((t,i)=>{const x=8+i*21;const on=keep.includes(i);const hgt=on?[70,92,30][i]:4+rnd()*3;
+ d2+=`<rect x="${x}" y="${108-hgt}" width="15" height="${hgt.toFixed(1)}" rx="2" fill="${on?(i===2?'#ff5c8a':'#8fd3ff'):'#2c5d8a'}"/><text x="${x+7.5}" y="124" font-size="9" fill="#a9cbe5" text-anchor="middle">${t}</text>`});
+document.getElementById('p2').innerHTML=d2;
+}
+
+/* gallery */
+{
+const G=[
+ ['mexsiam-platica','t',L('“Los orígenes del método de mínimos cuadrados: de la mecánica celeste a las redes neuronales”, reunión anual de la sección mexicana de SIAM, 2025','“The origins of least squares: from celestial mechanics to neural networks”, annual meeting of the Mexican section of SIAM, 2025'),'50% 30%'],
+ ['hamsys-platica','w',L('“When the space of quadratic forms meets Kepler’s problem”, Hamiltonian Systems and Celestial Mechanics Workshop','“When the space of quadratic forms meets Kepler’s problem”, Hamiltonian Systems and Celestial Mechanics Workshop'),'50% 55%'],
+ ['congreso-sala','',L('Sesión en un congreso internacional','Session at an international meeting'),'50% 50%'],
+ ['smm-estudiantes','w',L('Con estudiantes y colegas en el 57° Congreso de la Sociedad Matemática Mexicana','With students and colleagues at the 57th Congress of the Mexican Mathematical Society'),'50% 45%'],
+ ['itam-grupo','t',L('Con colegas y estudiantes','With colleagues and students'),'50% 45%'],
+ ['smm-grupo','w',L('Área de Sistemas Dinámicos, 57° Congreso de la Sociedad Matemática Mexicana','Dynamical Systems area, 57th Congress of the Mexican Mathematical Society'),'50% 60%'],
+ ['colegas-cafe','',L('Entre colegas','Among colleagues'),'50% 35%']
+];
+const g=document.getElementById('gal');
+g.innerHTML=G.map((x,i)=>`<button type="button" class="${x[1]}" data-i="${i}"><img src="img/${x[0]}.jpg" alt="" loading="lazy" style="object-position:${x[3]}"><span class="c">${x[2]}</span></button>`).join('');
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let cur=0,last=null;
+const show=i=>{cur=(i+G.length)%G.length;lbi.src='img/'+G[cur][0]+'.jpg';lbc.innerHTML=G[cur][2];lbi.alt=lbc.textContent};
+const open=i=>{last=document.activeElement;show(i);lb.hidden=false;document.getElementById('lbx').focus()};
+const close=()=>{lb.hidden=true;last&&last.focus()};
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+document.getElementById('lbx').addEventListener('click',close);
+document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbnx').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
+
+/* card art */
+const a1=document.getElementById('art1');
+let ell='';for(let k=0;k<9;k++){ell+=`<ellipse cx="200" cy="75" rx="120" ry="52" fill="none" stroke="#8fd3ff" stroke-width="1.2" opacity="${0.15+k*0.09}" transform="rotate(${k*14} 200 75) translate(-28 0)"/>`}
+a1.innerHTML=ell+'<circle cx="172" cy="75" r="11" fill="#f2b84b"/><circle cx="292" cy="75" r="4.5" fill="#ff5c8a" transform="rotate(112 200 75) translate(-28 0)"/>';
+const a2=document.getElementById('art2');
+let x=1,y=1,z=1,dP='';const dt=0.006;
+for(let i=0;i<9000;i++){const dx=10*(y-x),dy=x*(28-z)-y,dz=x*y-8/3*z;x+=dx*dt;y+=dy*dt;z+=dz*dt;if(i>100){dP+=(i===101?'M':'L')+(200+x*6.2).toFixed(1)+' '+(140-z*2.6).toFixed(1)}}
+a2.innerHTML=`<path d="${dP}" fill="none" stroke="#8fd3ff" stroke-width=".7" opacity=".85"/><circle cx="${(200+x*6.2).toFixed(1)}" cy="${(140-z*2.6).toFixed(1)}" r="4" fill="#ff5c8a"/>`;
+}
+</script>
+</body>
+</html>
